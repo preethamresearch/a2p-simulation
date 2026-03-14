@@ -236,20 +236,11 @@ function showPaymentSection(data) {
       ${recB.savings > 0 ? `<div style="margin:10px 16px;padding:8px 12px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:6px;font-size:12px;color:#4338ca;display:flex;align-items:center;gap:8px">
         <span>🤖</span><b>A2P Agent:</b> ${({CARD:"Card",UPI:"UPI",NETBANKING:"NetBanking",WALLET:"Wallet"})[recommended]} saves ₹${recB.savings} (Score: ${recB.score})
       </div>` : ""}
-      <div style="padding:20px">
-        ${redirectUrl ? `
-          <div style="text-align:center">
-            <p style="color:#333;font-size:14px;margin-bottom:16px">Your order is ready. Complete payment on Pine Labs' secure checkout page.</p>
-            <a href="${redirectUrl}" id="plPayLink"
-              style="display:inline-block;padding:16px 48px;background:linear-gradient(135deg,#4361ee,#3730a3);color:#fff;text-decoration:none;border-radius:10px;font-size:16px;font-weight:700;letter-spacing:0.3px">
-              🔒 Pay ₹${data.finalAmount?.toLocaleString()} on Pine Labs
-            </a>
-            <p style="font-size:11px;color:#999;margin-top:12px">You will be redirected to Pine Labs' secure payment page</p>
-          </div>
-        ` : `
-          <p style="color:#666;text-align:center">Order created: ${plOrderId}</p>
-        `}
-      </div>
+      ${redirectUrl ? `
+        <iframe src="${redirectUrl}" style="width:100%;height:550px;border:none;display:block" allow="payment" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation allow-top-navigation-by-user-activation"></iframe>
+      ` : `
+        <div style="padding:20px;text-align:center;color:#666">Order created: ${plOrderId}</div>
+      `}
       <div style="background:#f8f9fc;padding:8px 20px;font-size:10px;color:#999;display:flex;justify-content:space-between;border-top:1px solid #eee">
         <span>🔒 Secured by Pine Labs (Plural) | PCI DSS</span>
         <span>A2P Protocol | Infinity Checkout</span>
