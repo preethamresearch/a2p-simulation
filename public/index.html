@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2P Store — Autonomous Checkout</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/plural-checkout.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Amazon-style Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo" onclick="showPage('shop')">
+      <div>
+        <div class="logo-text"><span>a2p</span>store</div>
+        <div class="logo-sub">.in</div>
+      </div>
+    </div>
+    <div class="nav-search">
+      <select><option>All</option></select>
+      <input type="text" placeholder="Search a2pstore.in">
+      <button>&#128269;</button>
+    </div>
+    <div class="nav-right">
+      <a class="nav-item" href="http://localhost:3000/docs" target="_blank">
+        <div class="small">API</div><div class="big">Swagger</div>
+      </a>
+      <div class="nav-item nav-cart" onclick="showPage('shop')">
+        <span style="font-size:24px">&#128722;</span>
+        <span class="cart-count" id="navCartCount">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="subnav">
+    <a href="#" onclick="showPage('shop')">Home</a>
+    <a href="#">Electronics</a>
+    <a href="#">Fashion</a>
+    <a href="http://localhost:3000/api/v1/agents/registry" target="_blank">Agent Registry</a>
+    <span class="a2p-badge" id="statusBadge">CONNECTING...</span>
+  </div>
+
+  <!-- ═══ PAGE 1: SHOP ═══ -->
+  <div id="page-shop" class="page-view">
+    <div class="page">
+      <div class="products-section">
+        <h2>Featured Products</h2>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+      <div class="sidebar">
+        <div class="cart-card">
+          <h3>Shopping Cart</h3>
+          <div id="cartContent">
+            <div class="cart-empty">Your cart is empty.<br>Select a product to begin.</div>
+          </div>
+        </div>
+        <div class="logs-card">
+          <div class="logs-header"><span>Live Agent Logs</span><span class="log-count" id="logCount">0</span></div>
+          <div class="logs-body" id="logsBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 2: CHECKOUT ═══ -->
+  <div id="page-checkout" class="page-view" style="display:none">
+    <div class="checkout-page">
+      <!-- Left: Agent Orchestration -->
+      <div class="checkout-left">
+        <div class="checkout-breadcrumb">
+          <a href="#" onclick="showPage('shop')">Cart</a> &rsaquo; <b>Checkout</b> &rsaquo; <span class="bc-dim">Payment</span> &rsaquo; <span class="bc-dim">Confirmation</span>
+        </div>
+
+        <div class="checkout-section">
+          <h2>1. Delivery Address</h2>
+          <div class="address-box" id="addressBox"></div>
+        </div>
+
+        <div class="checkout-section">
+          <h2>2. A2P Agent Orchestration</h2>
+          <div class="agents-strip" id="agentsStrip2"></div>
+          <div class="orch-steps" id="orchSteps"></div>
+        </div>
+
+        <div class="checkout-section" id="narrationSection" style="display:none">
+          <div class="narration-box show">
+            <div class="nb-label">AI Narrator — AWS Bedrock</div>
+            <div class="nb-text" id="narrationText"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary + Payment -->
+      <div class="checkout-right">
+        <div class="order-summary-card">
+          <h3>Order Summary</h3>
+          <div id="orderSummary"></div>
+        </div>
+
+        <!-- Pine Labs Plural Checkout Widget -->
+        <div id="pluralCheckoutContainer" style="display:none"></div>
+
+        <div class="orch-result" id="orchResult" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 3: CONFIRMATION ═══ -->
+  <div id="page-confirmation" class="page-view" style="display:none">
+    <div class="confirmation-page">
+      <div class="confirm-icon">&#9989;</div>
+      <h2>Order Placed Successfully!</h2>
+      <p id="confirmMessage"></p>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <button class="checkout-btn" onclick="showPage('shop')" style="max-width:300px;margin:20px auto">Continue Shopping</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

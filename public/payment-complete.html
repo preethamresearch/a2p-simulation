@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Complete — A2P Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #eaeded; min-height: 100vh; display: flex; flex-direction: column; }
+    .nav { background: #131921; padding: 14px 24px; display: flex; align-items: center; gap: 12px; }
+    .nav .logo { color: #fff; font-size: 20px; font-weight: 700; }
+    .nav .logo span { color: #ff9900; }
+    .container { max-width: 650px; margin: 40px auto; }
+    .card { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 40px; text-align: center; }
+    .icon { font-size: 72px; margin-bottom: 16px; }
+    .title { font-size: 26px; font-weight: 700; color: #067d62; margin-bottom: 8px; }
+    .subtitle { font-size: 15px; color: #565959; margin-bottom: 28px; }
+    .details { text-align: left; background: #f7f7f7; border-radius: 8px; padding: 20px; margin-bottom: 24px; }
+    .row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; border-bottom: 1px solid #eee; }
+    .row:last-child { border: none; }
+    .row .label { color: #565959; }
+    .row .val { font-weight: 700; }
+    .row .val.green { color: #067d62; }
+    .row .val.orange { color: #e47911; }
+    .btn { display: inline-block; padding: 14px 40px; background: #ffd814; border: 1px solid #c59a08; border-radius: 20px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; color: #0f1111; }
+    .btn:hover { background: #f7ca00; }
+    .powered { font-size: 11px; color: #999; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo"><span>a2p</span>store</div>
+  </nav>
+  <div class="container">
+    <div class="card">
+      <div class="icon">&#127881;</div>
+      <div class="title">Payment Successful!</div>
+      <div class="subtitle">Your order has been placed and payment processed via Pine Labs.</div>
+      <div class="details" id="details">
+        <div class="row"><span class="label">Status</span><span class="val green">Paid</span></div>
+        <div class="row"><span class="label">Powered by</span><span class="val">Plural (Pine Labs)</span></div>
+        <div class="row"><span class="label">A2P Protocol</span><span class="val green">Autonomous Checkout</span></div>
+      </div>
+      <a href="http://localhost:4000" class="btn">Continue Shopping</a>
+      <div class="powered">Secured by Pine Labs (Plural) | A2P Payment Orchestrator | PCI DSS</div>
+    </div>
+  </div>
+  <script>
+    // Parse any query params Pine Labs sends back
+    const params = new URLSearchParams(window.location.search);
+    const details = document.getElementById("details");
+    if (params.get("order_id")) {
+      details.innerHTML = `
+        <div class="row"><span class="label">Order ID</span><span class="val">${params.get("order_id")}</span></div>
+        <div class="row"><span class="label">Status</span><span class="val green">${params.get("status") || "Completed"}</span></div>
+        ${params.get("payment_id") ? `<div class="row"><span class="label">Payment ID</span><span class="val">${params.get("payment_id")}</span></div>` : ""}
+        ${params.get("amount") ? `<div class="row"><span class="label">Amount</span><span class="val orange">₹${(parseInt(params.get("amount"))/100).toLocaleString()}</span></div>` : ""}
+        <div class="row"><span class="label">Provider</span><span class="val">Plural (Pine Labs)</span></div>
+        <div class="row"><span class="label">A2P Protocol</span><span class="val green">Autonomous Checkout</span></div>
+      `;
+    }
+  </script>
+</body>
+</html>

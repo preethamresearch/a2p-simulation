@@ -1,0 +1,13 @@
+{
+  "name": "a2p-simulation",
+  "version": "1.0.0",
+  "description": "A2P Orchestrator — Ecommerce Simulation & Live Demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

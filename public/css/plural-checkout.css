@@ -1,0 +1,330 @@
+/* ═══ Pine Labs Plural Checkout Widget ═══ */
+/* Replicates the Plural hosted checkout experience */
+
+.plural-checkout {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  border: 1px solid #e0e0e0;
+  font-family: 'Inter', -apple-system, sans-serif;
+}
+
+/* Header */
+.pc-header {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pc-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pc-logo-icon {
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  color: #1a1a2e;
+}
+
+.pc-logo-text {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.pc-logo-sub { font-size: 10px; color: #8892b0; font-weight: 400; }
+
+.pc-amount {
+  text-align: right;
+  color: #fff;
+}
+
+.pc-amount-label { font-size: 11px; color: #8892b0; }
+.pc-amount-value { font-size: 24px; font-weight: 700; }
+.pc-amount-value .currency { font-size: 14px; }
+
+/* Order info strip */
+.pc-order-strip {
+  background: #f8f9fc;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+  border-bottom: 1px solid #eee;
+}
+
+.pc-order-strip .pc-merchant { font-weight: 600; color: #333; }
+
+/* Method tabs */
+.pc-tabs {
+  display: flex;
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
+}
+
+.pc-tab {
+  flex: 1;
+  padding: 14px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.pc-tab:hover { background: #f0f0f5; }
+
+.pc-tab.active {
+  color: #1a1a2e;
+  font-weight: 700;
+  border-bottom-color: #4361ee;
+  background: #fff;
+}
+
+.pc-tab-icon { font-size: 20px; }
+.pc-tab-label { font-size: 11px; }
+
+.pc-tab .pc-ai-tag {
+  font-size: 8px;
+  background: #4361ee;
+  color: #fff;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Form area */
+.pc-form-area {
+  padding: 24px 20px;
+  min-height: 180px;
+}
+
+/* Card form */
+.pc-input-group { margin-bottom: 16px; }
+
+.pc-input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.pc-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'JetBrains Mono', monospace;
+  color: #333;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+
+.pc-input:focus { border-color: #4361ee; outline: none; box-shadow: 0 0 0 3px #4361ee22; }
+.pc-input::placeholder { color: #bbb; }
+
+.pc-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* UPI */
+.pc-upi-apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pc-upi-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 1.5px solid #eee;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 11px;
+  color: #555;
+}
+
+.pc-upi-app:hover { border-color: #4361ee; background: #f8f8ff; }
+.pc-upi-app.active { border-color: #4361ee; background: #f0f0ff; }
+.pc-upi-app-icon { font-size: 28px; }
+.pc-upi-app-name { font-weight: 600; }
+
+.pc-upi-or {
+  text-align: center;
+  padding: 12px 0;
+  font-size: 12px;
+  color: #999;
+  position: relative;
+}
+
+.pc-upi-or::before, .pc-upi-or::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #eee;
+}
+
+.pc-upi-or::before { left: 0; }
+.pc-upi-or::after { right: 0; }
+
+/* Banks */
+.pc-banks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pc-bank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px;
+  border: 1.5px solid #eee;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  transition: all 0.15s;
+}
+
+.pc-bank:hover { border-color: #4361ee; background: #f8f8ff; }
+.pc-bank.active { border-color: #4361ee; background: #f0f0ff; }
+.pc-bank-icon { font-size: 24px; }
+
+/* AI recommendation banner */
+.pc-ai-banner {
+  margin: 0 20px 0;
+  padding: 10px 14px;
+  background: linear-gradient(90deg, #eef2ff, #f0f7ff);
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #4338ca;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pc-ai-banner b { color: #312e81; }
+
+/* Pay button */
+.pc-pay-section {
+  padding: 0 20px 20px;
+}
+
+.pc-pay-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #4361ee, #3730a3);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: all 0.2s;
+}
+
+.pc-pay-btn:hover { background: linear-gradient(135deg, #3730a3, #312e81); transform: translateY(-1px); box-shadow: 0 4px 12px #4361ee44; }
+.pc-pay-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.pc-pay-btn.success { background: linear-gradient(135deg, #059669, #047857); }
+.pc-pay-btn.failed { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+
+/* Footer */
+.pc-footer {
+  background: #f8f9fc;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  font-size: 10px;
+  color: #999;
+}
+
+.pc-footer-secure {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pc-footer-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.pc-footer-badge {
+  padding: 2px 6px;
+  background: #eee;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #666;
+}
+
+/* Processing overlay */
+.pc-processing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 10;
+}
+
+.pc-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #eee;
+  border-top-color: #4361ee;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.pc-processing-text { font-size: 14px; font-weight: 600; color: #333; }
+.pc-processing-sub { font-size: 12px; color: #999; }
